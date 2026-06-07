@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Meal Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c3a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d8653;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --teal: #0f6e71;
+    --teal-light: #e0f4f4;
+    --coral: #c0392b;
+    --coral-light: #fdecea;
+    --purple: #5b3fa6;
+    --purple-light: #ede9fb;
+    --blue: #1e5fa6;
+    --blue-light: #e8f0fb;
+    --bg: #f9f7f2;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e5e1d8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--green);
+  }
+
+  .header-left h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .header-left .sub {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .header-left .macros {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .macro-pill {
+    background: var(--green);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  .header-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .badge {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .badge-muscle { background: var(--green-light); color: var(--green); }
+  .badge-t { background: var(--amber-light); color: var(--amber); }
+  .badge-longevity { background: var(--teal-light); color: var(--teal); }
+  .badge-budget { background: var(--purple-light); color: var(--purple); }
+
+  .badge strong { display: block; font-family: 'Syne', sans-serif; font-size: 12px; margin-bottom: 2px; }
+
+  /* MEAL TABLE */
+  .table-wrap { margin-bottom: 40px; overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  thead tr th {
+    background: var(--green);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody tr:nth-child(even) td { background: #fafaf8; }
+
+  td {
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+  }
+
+  td:last-child { border-right: none; }
+
+  .day-cell {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+    width: 58px;
+    vertical-align: middle;
+  }
+
+  .day-mon { color: var(--green); }
+  .day-tue { color: var(--blue); }
+  .day-wed { color: var(--amber); }
+  .day-thu { color: var(--coral); }
+  .day-fri { color: var(--green-mid); }
+  .day-sat { color: var(--purple); }
+  .day-sun { color: var(--teal); }
+
+  .swap {
+    display: inline-block;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 100px;
+    margin-left: 4px;
+    font-weight: 500;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .snack-cell { background: #f5f9f6 !important; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--green-light);
+  }
+
+  /* GROCERY */
+  .grocery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .grocery-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .grocery-card .cat-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid;
+  }
+
+  .cat-protein .cat-title { color: var(--coral); border-color: var(--coral-light); }
+  .cat-carbs .cat-title { color: var(--amber); border-color: var(--amber-light); }
+  .cat-veg .cat-title { color: var(--green-mid); border-color: var(--green-light); }
+  .cat-fats .cat-title { color: var(--purple); border-color: var(--purple-light); }
+
+  .grocery-item {
+    font-size: 12.5px;
+    color: var(--text);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .grocery-item::before {
+    content: '□';
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .grocery-note { font-size: 10px; color: var(--amber); }
+
+  .cost-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .total-bar {
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .total-bar .label { font-size: 14px; opacity: 0.85; }
+  .total-bar .amount { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+
+  /* BOTTOM GRIDS */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .info-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .avoid-list .avoid-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--coral);
+    border-bottom: 1px solid var(--coral-light);
+  }
+
+  .avoid-list .avoid-item:last-child { border-bottom: none; }
+  .avoid-list .avoid-item::before { content: '✗'; font-weight: 700; }
+
+  .tips-list .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--green);
+    border-bottom: 1px solid var(--green-light);
+  }
+
+  .tips-list .tip-item:last-child { border-bottom: none; }
+  .tips-list .tip-item::before { content: '✓'; font-weight: 700; flex-shrink: 0; }
+
+  /* KEY FOODS */
+  .foods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .food-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .food-item strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 3px;
+    color: var(--green);
+  }
+
+  .food-item span { color: var(--muted); }
+
+  /* PREP TIPS */
+  .prep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .prep-card {
+    background: var(--teal-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--teal);
+    line-height: 1.5;
+  }
+
+  .prep-card strong { font-family: 'Syne', sans-serif; font-weight: 700; display: block; margin-bottom: 4px; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  @media print {
+    body { padding: 20px; }
+    .header-badges { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Weekly<br>Meal Plan</h1>
+    <div class="sub">Lean Bulk · Hormone Support · Longevity</div>
+    <div class="macros">
+      <span class="macro-pill">~2,200–2,500 kcal/day</span>
+      <span class="macro-pill">135–150g protein/day</span>
+      <span class="macro-pill">~150 AED budget</span>
+    </div>
+  </div>
+  <div class="header-badges">
+    <div class="badge badge-muscle"><strong>Lean Muscle</strong>High protein, quality carbs</div>
+    <div class="badge badge-t"><strong>Testosterone</strong>Zinc, healthy fats, cholesterol</div>
+    <div class="badge badge-longevity"><strong>Longevity</strong>Mediterranean-style eating</div>
+    <div class="badge badge-budget"><strong>Budget Smart</strong>Under 150 AED/week</div>
+  </div>
+</div>
+
+<!-- MEAL TABLE -->
+<div class="section-title">7-day meal plan</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>Breakfast</th>
+      <th>Lunch</th>
+      <th>Snack</th>
+      <th>Dinner</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="day-cell day-mon">MON</td>
+      <td>3 eggs + spinach<br>1 slice whole grain toast<br>½ avocado</td>
+      <td>Grilled chicken, brown rice<br>Broccoli, olive oil</td>
+      <td class="snack-cell">Greek yogurt<br>Walnuts<br>Pomegranate <span class="swap">2x/wk</span></td>
+      <td>Lentil soup<br>Side salad, olive oil<br>Garlic</td>
+      <td><span class="note-tag">High protein + fiber</span><br><span class="note-tag">Hormone support</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-tue">TUE</td>
+      <td>Oats with berries<br>Walnuts, 1 tsp honey</td>
+      <td>Tuna salad, olive oil<br>Mixed greens<br>Brown rice <span class="swap">quinoa→rice</span></td>
+      <td class="snack-cell">Dark choc 70%+ <span class="swap">2x/wk</span><br>Walnuts</td>
+      <td>Ground beef stir-fry<br>Broccoli, bell peppers<br>Brown rice</td>
+      <td><span class="note-tag">Omega-3s + Zinc</span><br><span class="note-tag">Testosterone boost</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-wed">WED</td>
+      <td>3 eggs + mushrooms<br>Spinach<br>Whole grain toast</td>
+      <td>Chicken & lentil bowl<br>Brown rice, garlic<br>Steamed veggies</td>
+      <td class="snack-cell">Greek yogurt<br>Walnuts<br>Pomegranate <span class="swap">2x/wk</span></td>
+      <td>Canned sardines <span class="swap">salmon→sardines</span><br>Sweet potato<br>Asparagus</td>
+      <td><span class="note-tag">Omega-3s</span><br><span class="note-tag">Hormone health</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-thu">THU</td>
+      <td>Oats with banana<br>Chia seeds, 1 tsp honey</td>
+      <td>Sardine salad, olive oil<br>Mixed greens<br>Brown rice <span class="swap">quinoa→rice</span></td>
+      <td class="snack-cell">½ avocado <span class="swap">3x/wk</span><br>Pomegranate</td>
+      <td>Chicken breast<br>Roasted veggies + garlic<br>Brown rice</td>
+      <td><span class="note-tag">Nitrates + garlic</span><br><span class="note-tag">Blood flow</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-fri">FRI</td>
+      <td>3 eggs + spinach<br>½ avocado<br>Whole grain toast</td>
+      <td>Lentil soup<br>Side salad, olive oil</td>
+      <td class="snack-cell">Greek yogurt<br>Walnuts<br>Dark choc 70%+</td>
+      <td>Tuna (canned ok)<br>Steamed broccoli<br>Brown rice</td>
+      <td><span class="note-tag">High protein</span><br><span class="note-tag">Omega-3s + minerals</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-sat">SAT</td>
+      <td>Oats with berries<br>Walnuts, chia seeds</td>
+      <td>Grilled chicken salad<br>Mixed greens, olive oil<br>½ avocado <span class="swap">3x/wk</span></td>
+      <td class="snack-cell">Pomegranate <span class="swap">2x/wk</span><br>Dark choc 70%+</td>
+      <td>Ground beef<br>Sweet potato<br>Spinach + garlic</td>
+      <td><span class="note-tag">Zinc + iron</span><br><span class="note-tag">Hormone production</span></td>
+    </tr>
+    <tr>
+      <td class="day-cell day-sun">SUN</td>
+      <td>3 eggs + mushrooms<br>Spinach<br>Whole grain toast</td>
+      <td>Sardine bowl<br>Brown rice<br>Steamed veggies</td>
+      <td class="snack-cell">½ avocado<br>Walnuts<br>Pomegranate</td>
+      <td>Lentil & veggie stew<br>Side salad, olive oil<br>Garlic</td>
+      <td><span class="note-tag">Fiber + antioxidants</span><br><span class="note-tag">Longevity</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- GROCERY LIST -->
+<div class="section-title">Grocery list</div>
+<div class="grocery-grid">
+  <div class="grocery-card cat-protein">
+    <div class="cat-title">Proteins</div>
+    <div class="grocery-item">Chicken breast 1kg</div>
+    <div class="grocery-item">Ground beef 500g</div>
+    <div class="grocery-item">Eggs ×18</div>
+    <div class="grocery-item">Canned tuna ×4</div>
+    <div class="grocery-item">Canned sardines ×4</div>
+    <div class="grocery-item">Greek yogurt ×3</div>
+    <div class="grocery-item">Lentils 500g</div>
+    <div class="cost-tag">~60–65 AED</div>
+  </div>
+  <div class="grocery-card cat-carbs">
+    <div class="cat-title">Carbs & grains</div>
+    <div class="grocery-item">Brown rice 1kg</div>
+    <div class="grocery-item">Oats 500g</div>
+    <div class="grocery-item">Whole grain bread</div>
+    <div class="grocery-item">Sweet potato ×3</div>
+    <div class="grocery-item">Quinoa 250g <span class="grocery-note">(2x/wk only)</span></div>
+    <div class="cost-tag">~22–25 AED</div>
+  </div>
+  <div class="grocery-card cat-veg">
+    <div class="cat-title">Vegetables & fruit</div>
+    <div class="grocery-item">Spinach / mixed greens</div>
+    <div class="grocery-item">Broccoli ×2</div>
+    <div class="grocery-item">Mushrooms</div>
+    <div class="grocery-item">Asparagus, bell peppers</div>
+    <div class="grocery-item">Banana ×6, berries</div>
+    <div class="grocery-item">Pomegranate ×2 <span class="grocery-note">(2x/wk)</span></div>
+    <div class="grocery-item">Garlic, onions</div>
+    <div class="cost-tag">~22–25 AED</div>
+  </div>
+  <div class="grocery-card cat-fats">
+    <div class="cat-title">Fats & extras</div>
+    <div class="grocery-item">Olive oil extra virgin (small)</div>
+    <div class="grocery-item">Avocado ×3 <span class="grocery-note">(3x/wk)</span></div>
+    <div class="grocery-item">Walnuts small bag</div>
+    <div class="grocery-item">Chia seeds (small)</div>
+    <div class="grocery-item">Dark chocolate 70%+ ×1</div>
+    <div class="grocery-item">Honey (raw)</div>
+    <div class="grocery-item">Herbs & spices</div>
+    <div class="cost-tag">~20–25 AED</div>
+  </div>
+</div>
+
+<div class="total-bar">
+  <span class="label">Estimated weekly total</span>
+  <span class="amount">~124–140 AED ✓</span>
+</div>
+
+<!-- KEY FOODS -->
+<div class="section-title">Why these foods work</div>
+<div class="foods-grid">
+  <div class="food-item"><strong>Eggs</strong><span>Cholesterol → testosterone precursor</span></div>
+  <div class="food-item"><strong>Olive oil</strong><span>Healthy fats support hormone production</span></div>
+  <div class="food-item"><strong>Walnuts</strong><span>Omega-3s for recovery & circulation</span></div>
+  <div class="food-item"><strong>Broccoli</strong><span>Nitrates → nitric oxide → blood flow</span></div>
+  <div class="food-item"><strong>Sardines / tuna</strong><span>Omega-3s reduce inflammation</span></div>
+  <div class="food-item"><strong>Pomegranate</strong><span>~24% testosterone boost in studies (2x/wk)</span></div>
+  <div class="food-item"><strong>Garlic</strong><span>Lowers cortisol, improves circulation</span></div>
+  <div class="food-item"><strong>Avocado</strong><span>Vitamin E + healthy fats (3x/wk)</span></div>
+  <div class="food-item"><strong>Dark choc 70%+</strong><span>Flavonoids improve blood flow (2x/wk)</span></div>
+  <div class="food-item"><strong>Lentils</strong><span>High fiber — top longevity superfood</span></div>
+</div>
+
+<!-- MEAL PREP + AVOID -->
+<div class="section-title">Meal prep tips</div>
+<div class="prep-grid">
+  <div class="prep-card"><strong>Bulk cook Sun & Wed</strong>Brown rice, chicken, lentils, roasted veggies — done for 3–4 days</div>
+  <div class="prep-card"><strong>10–15 min daily</strong>Most meals just need reheating or quick assembly</div>
+  <div class="prep-card"><strong>Use containers</strong>Portion everything out — grab-and-go all week</div>
+  <div class="prep-card"><strong>Prep = less stress</strong>Better nutrition and better results when you plan ahead</div>
+</div>
+
+<div class="bottom-grid">
+  <div class="info-card">
+    <h3 style="color:var(--coral);">What to avoid</h3>
+    <div class="avoid-list">
+      <div class="avoid-item">Processed foods</div>
+      <div class="avoid-item">Seed oils (canola, soybean, corn)</div>
+      <div class="avoid-item">Excessive alcohol</div>
+      <div class="avoid-item">Poor sleep</div>
+    </div>
+  </div>
+  <div class="info-card">
+    <h3 style="color:var(--green);">Key success factors</h3>
+    <div class="tips-list">
+      <div class="tip-item">Resistance training 4–5x/week</div>
+      <div class="tip-item">Sleep 7–9 hours per night</div>
+      <div class="tip-item">Manage stress — meditate or relax</div>
+      <div class="tip-item">Stay hydrated — 2–3 liters/day</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Weekly Meal Plan · Lean Bulk & Hormone Support · Abu Dhabi · ~150 AED/week
+</div>
+
+</body>
+</html>
